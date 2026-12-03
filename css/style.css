@@ -1,0 +1,71 @@
+html{scroll-behavior:smooth}
+body{margin:0;background:#110708;color:#FBEFDC;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea{font-family:inherit}
+a{text-decoration:none}
+.et-d{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:1.5px}
+.et-head{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.et-brand{display:flex;align-items:center;gap:12px;color:#FBEFDC;min-height:44px}
+.et-item{display:flex;align-items:center;gap:10px;color:#FBEFDC;min-height:44px}
+.et-txt{display:flex;flex-direction:column;line-height:1.25}
+.et-lab{font-size:12px;color:#B8A39A}
+.et-val{font-weight:600;font-size:15px}
+.et-ic{width:40px;height:40px;border-radius:50%;border:1px solid #5A1E26;background:#2A0D12;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#E9C27A;transition:transform .25s ease,background .25s ease}
+.et-item:hover .et-ic{transform:scale(1.08);background:#3A1218}
+@media (max-width:560px){.et-head{justify-content:center}.et-hbtn{width:100%;justify-content:center}}
+.et-nav a{color:#FBEFDC;padding:14px 16px;min-height:44px;box-sizing:border-box;transition:background .2s ease}
+.et-nav a:hover{background:rgba(0,0,0,0.2)}
+@media (max-width:760px){.et-nav a{padding:14px 10px}}
+.et-ph{display:inline-block;border:1px dashed #E9C27A;color:#E9C27A;border-radius:6px;padding:0 6px;font-weight:600}
+.et-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;text-align:left;width:100%}
+.et-list li{position:relative;padding-left:26px;color:#E4D5CC;font-size:15px;line-height:1.45}
+.et-list li::before{content:"";position:absolute;left:4px;top:4px;width:5px;height:10px;border:solid #E9C27A;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.et-card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.et-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.45),0 0 0 1px rgba(233,194,122,0.35)}
+.et-why{transition:transform .3s ease,background .3s ease}
+.et-why:hover{transform:translateY(-4px);background:rgba(17,7,8,0.5)}
+.et-why:hover svg{animation:etWiggle .6s ease}
+.et-cat img{transition:transform .8s ease}
+.et-cat:hover img{transform:scale(1.05)}
+.et-qa{border:1px solid #3A1A1E;border-radius:12px;background:#1C0C0E;margin-bottom:10px;transition:border-color .3s ease,background .3s ease}
+.et-qa.is-open{border-color:#E9C27A;background:#22100F}
+.et-qa button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;min-height:52px;font-weight:600;color:#FBEFDC;font-family:Inter,Arial,sans-serif;font-size:16px}
+.et-qa button:focus-visible{outline:2px solid #E9C27A;outline-offset:2px;border-radius:12px}
+.et-plus{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #5A1E26;display:inline-flex;align-items:center;justify-content:center;color:#E9C27A;transition:transform .35s ease,background .3s ease}
+.et-qa.is-open .et-plus{transform:rotate(45deg);background:#5A1E26}
+.et-ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.et-qa.is-open .et-ans{grid-template-rows:1fr}
+.et-ans>div{overflow:hidden}
+.et-ans p{margin:0;padding:0 18px 18px;color:#D2C1B8;opacity:0;transform:translateY(-6px);transition:opacity .35s ease .05s,transform .35s ease .05s}
+.et-qa.is-open .et-ans p{opacity:1;transform:none}
+.et-fab:hover,.et-btn:hover{filter:brightness(1.1)}
+.et-btn{transition:filter .2s ease,transform .2s ease}
+.et-btn:active{transform:scale(0.97)}
+.et-top{transition:transform .2s ease,background .2s ease}
+.et-top:hover{transform:translateY(-3px);background:#3A1218}
+@keyframes etUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:none}}
+@keyframes etZoom{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:none}}
+@keyframes etShow{from{opacity:0;transform:translateY(16px);visibility:hidden}to{opacity:1;transform:none;visibility:visible}}
+@keyframes etFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes etWiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+@keyframes etIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.et-hero>*{animation:etIn .8s ease both}
+.et-hero>*:nth-child(2){animation-delay:.1s}.et-hero>*:nth-child(3){animation-delay:.2s}.et-hero>*:nth-child(4){animation-delay:.3s}.et-hero>*:nth-child(5){animation-delay:.4s}.et-hero>*:nth-child(6){animation-delay:.5s}
+.et-logo{animation:etFloat 5s ease-in-out infinite}
+@supports (animation-timeline: view()){
+.et-rv{animation:etUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+.et-rz{animation:etZoom linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+.et-top{animation:etShow linear both;animation-timeline:scroll(root);animation-range:0 500px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.et-rv,.et-rz,.et-hero>*,.et-logo,.et-top{animation:none}
+.et-card,.et-why,.et-cat img,.et-ans,.et-ans p,.et-plus{transition:none}
+}
+
+/* Fallback animasi (IntersectionObserver) */
+.js-reveal .et-rv,.js-reveal .et-rz{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.js-reveal .et-rv{transform:translateY(48px)}
+.js-reveal .et-rz{transform:scale(.92)}
+.js-reveal .et-rv.is-in,.js-reveal .et-rz.is-in{opacity:1;transform:none}
+.js-reveal .et-top{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s ease,transform .3s ease,visibility .3s}
+.js-reveal .et-top.is-visible{opacity:1;visibility:visible;transform:none}
